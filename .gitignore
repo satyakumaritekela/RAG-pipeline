@@ -8,3 +8,7 @@ dist/
 
 # Local Qdrant binary and data
 .qdrant/
+
+# Python
+.venv/
+__pycache__/

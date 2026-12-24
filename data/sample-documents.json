@@ -1,0 +1,7 @@
+[
+  { "id": 1, "text": "Qdrant is a vector database that stores embeddings and finds similar ones quickly." },
+  { "id": 2, "text": "Cats sleep for most of the day and are active at dawn and dusk." },
+  { "id": 3, "text": "RAG gives a language model relevant documents before it answers a question." },
+  { "id": 4, "text": "To make tea, boil water and let the leaves steep for three minutes." },
+  { "id": 5, "text": "Employees can request vacation days through the HR portal." }
+]
