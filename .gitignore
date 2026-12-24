@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Local Qdrant binary and data
+.qdrant/
