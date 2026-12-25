@@ -17,7 +17,7 @@ async function startModel() {
   // The model is served from this site, so networks that block huggingface.co still work.
   env.allowLocalModels = true;
   env.allowRemoteModels = false;
-  env.localModelPath = new URL("./models/", import.meta.url).href;
+  env.localModelPath = "./models/"; // must stay relative: the library skips full URLs here
   // q8 is a compressed version of the indexing model. Its vectors are close enough to compare.
   return pipeline("feature-extraction", MODEL, { dtype: "q8" });
 }
