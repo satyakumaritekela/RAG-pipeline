@@ -56,4 +56,4 @@ npm run quotes:retrieve -- "How do I deal with failure?"
 
 `docs/` is a static page for GitHub Pages. The embedding model runs in the visitor's browser,
 which then searches Qdrant directly. `docs/config.js` is public, so it may only hold a
-read-only key limited to the `quotes` collection.
+read-only key. That key can read every collection, so keep private data out of this cluster.
