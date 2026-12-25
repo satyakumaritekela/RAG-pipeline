@@ -1,0 +1,25 @@
+name: check-page-key
+on:
+  push:
+    branches: [claude/check-page-key]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > /tmp/c.mjs <<'JS'
+          const { QDRANT_URL: u, QDRANT_READ_ONLY_KEY: k } = await import(process.env.GITHUB_WORKSPACE + "/docs/config.js");
+          const H = { "content-type": "application/json", origin: "https://satyakumaritekela.github.io" };
+          const go = async (name, path, init) => { const r = await fetch(u + path, init); console.log("RESULT", name, r.status, "cors=" + r.headers.get("access-control-allow-origin"), (await r.text()).slice(0, 200)); };
+          const body = JSON.stringify({ query: Array(384).fill(0.05), limit: 1 });
+          await go("query-with-key", "/collections/quotes/points/query", { method: "POST", headers: { ...H, "api-key": k }, body });
+          await go("query-no-key", "/collections/quotes/points/query", { method: "POST", headers: H, body });
+          await go("list-with-key", "/collections", { headers: { ...H, "api-key": k } });
+          JS
+          cp docs/config.js /tmp/config.mjs
+          sed -i 's#process.env.GITHUB_WORKSPACE + "/docs/config.js"#"/tmp/config.mjs"#' /tmp/c.mjs
+          node /tmp/c.mjs
