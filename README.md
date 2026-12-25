@@ -54,7 +54,14 @@ npm run quotes:retrieve -- "How do I deal with failure?"
 
 ## Chat page
 
-`docs/` is a static page for GitHub Pages. The embedding model
-([all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2), Apache 2.0) is served from
-`docs/models/` and runs in the visitor's browser, which then searches Qdrant directly. `docs/config.js` is public, so it may only hold a
-read-only key. That key can read every collection, so keep private data out of this cluster.
+Live at https://satyakumaritekela.github.io/RAG-pipeline/
+
+1. `docs/` is a static page on GitHub Pages. The embedding model
+   ([all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2), Apache 2.0) is served from
+   `docs/models/` and turns the question into a vector in the visitor's browser.
+2. The page sends the vector to `server/api/search.js`, a Vercel function.
+3. The function adds the secret Qdrant key, searches the `quotes` collection and returns the matches.
+
+The function is needed because Qdrant Cloud refuses direct calls from web pages, and because a key
+in a web page is public. Its settings, `QDRANT_URL` and `QDRANT_API_KEY`, live in the Vercel project
+`rag-pipeline-search`. After changing `docs/`, change the `?v=` numbers so browsers fetch the update.

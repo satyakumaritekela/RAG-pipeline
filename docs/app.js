@@ -1,8 +1,8 @@
-import { COLLECTION, QDRANT_READ_ONLY_KEY, QDRANT_URL } from "./config.js";
+import { SEARCH_URL } from "./config.js?v=4e9bd5a6";
 
 const LIBRARY = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 const MODEL = "Xenova/all-MiniLM-L6-v2"; // must be the same model used for indexing
-const MIN_SCORE = 0.3; // below this, a quote is not really about the question
+const MIN_SCORE = 0.3; // the lowest score the server returns, used to size the quotes
 
 const form = document.querySelector("#form");
 const input = document.querySelector("#question");
@@ -35,21 +35,16 @@ async function retrieve(question) {
   const output = await embed([question], { pooling: "mean", normalize: true });
   const [vector] = output.tolist();
 
-  const response = await fetch(`${QDRANT_URL}/collections/${COLLECTION}/points/query`, {
+  const response = await fetch(SEARCH_URL, {
     signal: AbortSignal.timeout(20_000),
     method: "POST",
-    headers: { "content-type": "application/json", "api-key": QDRANT_READ_ONLY_KEY },
-    body: JSON.stringify({
-      query: vector,
-      limit: 3,
-      score_threshold: MIN_SCORE,
-      with_payload: true,
-    }),
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ vector }),
   }).catch((error) => {
-    throw new Error("The quotes database couldn’t be reached", { cause: error });
+    throw new Error("The quote search couldn’t be reached", { cause: error });
   });
-  if (!response.ok) throw new Error(`The quotes database answered with error ${response.status}`);
-  return (await response.json()).result.points;
+  if (!response.ok) throw new Error(`The quote search answered with error ${response.status}`);
+  return (await response.json()).points;
 }
 
 function add(parent, tag, className, text) {
@@ -87,7 +82,6 @@ async function ask(question) {
   add(answer, "p", "status", firstTime ? "Loading the language model. This happens once…" : "Searching…");
   bubble.scrollIntoView({ block: "end" });
   try {
-    if (!QDRANT_READ_ONLY_KEY) throw new Error("QDRANT_READ_ONLY_KEY is empty in config.js");
     showQuotes(answer, await retrieve(question));
   } catch (error) {
     console.error(error);
@@ -96,9 +90,7 @@ async function ask(question) {
       answer,
       "p",
       "status",
-      QDRANT_READ_ONLY_KEY
-        ? `${error.message}. Your network may be blocking it: try another connection, then ask again.`
-        : "This page isn’t connected yet. Its owner needs to add a read-only Qdrant key to config.js.",
+      `${error.message}. Your network may be blocking it: try another connection, then ask again.`,
     );
   } finally {
     askButton.disabled = false;
