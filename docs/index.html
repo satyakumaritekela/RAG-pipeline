@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask the quotes</title>
+    <meta name="description" content="Ask a question and get the closest quotes by meaning, from 2,504 quotes." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gentium+Book+Plus&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Ask the quotes</h1>
+        <p>Say what’s on your mind. You’ll get the closest of 2,504 quotes, matched by meaning.</p>
+      </header>
+
+      <div id="starters" class="starters">
+        <button type="button">How do I deal with failure?</button>
+        <button type="button">I feel lonely</button>
+        <button type="button">What makes a good friend?</button>
+      </div>
+
+      <div id="chat" class="chat" role="log" aria-live="polite"></div>
+    </main>
+
+    <form id="form">
+      <div class="field">
+        <label for="question" class="visually-hidden">Your question</label>
+        <input id="question" name="question" autocomplete="off" maxlength="300" placeholder="Ask about love, courage, books…" required />
+        <button id="ask" type="submit">Ask</button>
+      </div>
+      <p class="credit">
+        Quotes from Goodreads, collected in
+        <a href="https://huggingface.co/datasets/Abirate/english_quotes">english_quotes by Abirate</a>
+        (CC BY 4.0), cleaned for this page.
+        <a href="https://github.com/satyakumaritekela/RAG-pipeline">Source code</a>
+      </p>
+    </form>
+  </body>
+</html>

@@ -6,6 +6,8 @@
   "scripts": {
     "index": "tsx --env-file=.env src/indexing.ts",
     "retrieve": "tsx --env-file=.env src/retrieval.ts",
+    "quotes:index": "tsx --env-file=.env src/quotes-indexing.ts",
+    "quotes:retrieve": "tsx --env-file=.env src/quotes-retrieval.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

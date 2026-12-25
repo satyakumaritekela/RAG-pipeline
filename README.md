@@ -1,6 +1,6 @@
 # RAG-pipeline
 
-Learning RAG with TypeScript and the Qdrant vector database.
+Learning RAG with TypeScript, Python and the Qdrant vector database.
 
 The same programs are written twice, in TypeScript and in Python. Indexing embeds
 `data/sample-documents.json` with all-MiniLM-L6-v2 and stores it in the `documents` collection.
@@ -29,3 +29,31 @@ python3 -m venv .venv
 .venv/bin/python python/indexing.py
 .venv/bin/python python/retrieval.py "How do I take time off work?"
 ```
+
+## Quotes search
+
+2,504 quotes in the `quotes` collection, searchable by meaning.
+
+1. **Load** the [english_quotes](https://huggingface.co/datasets/Abirate/english_quotes) dataset
+   (quotes from Goodreads, collected by Abirate, CC BY 4.0)
+2. **Clean** it: repair broken characters, remove stray punctuation, drop duplicates
+3. **Chunk**: not needed, one quote is one chunk
+4. **Embed** each quote into 384 numbers
+5. **Store** each vector with its payload: text, author and tags
+6. **Retrieve**: embed the question with the same model and find the closest vectors
+
+```bash
+npm run quotes:index
+npm run quotes:retrieve -- "How do I deal with failure?"
+```
+
+```bash
+.venv/bin/python python/quotes_indexing.py
+.venv/bin/python python/quotes_retrieval.py "How do I deal with failure?"
+```
+
+## Chat page
+
+`docs/` is a static page for GitHub Pages. The embedding model runs in the visitor's browser,
+which then searches Qdrant directly. `docs/config.js` is public, so it may only hold a
+read-only key limited to the `quotes` collection.

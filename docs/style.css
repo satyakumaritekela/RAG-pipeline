@@ -1,0 +1,114 @@
+:root {
+  --mist: #dfe8f3;
+  --ink: #16264a;
+  --slate: #4a5a7a;
+  --marigold: #f5b82e;
+  --paper: #ffffff;
+  --line: #b9c7dc;
+  --quote: "Gentium Book Plus", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--mist);
+  color: var(--ink);
+  font: 400 1rem/1.5 Figtree, system-ui, sans-serif;
+}
+
+main, .field, .credit {
+  width: min(44rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+main { flex: 1; padding-block: 3rem 2rem; }
+
+h1 { margin: 0; font: 400 2.75rem/1.1 var(--quote); }
+header p { margin: 0.75rem 0 0; max-width: 34rem; color: var(--slate); }
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+[hidden] { display: none !important; }
+.starters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.starters button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--slate);
+  border-radius: 999px;
+  background: none;
+}
+.starters button:hover { background: var(--paper); }
+
+.question {
+  width: fit-content;
+  max-width: 85%;
+  margin: 3rem 0 0 auto;
+  padding: 0.6rem 1rem;
+  border-radius: 1.1rem 1.1rem 0.2rem 1.1rem;
+  background: var(--marigold);
+  overflow-wrap: anywhere;
+}
+
+.answer { margin-top: 1.5rem; }
+.status { margin: 0; color: var(--slate); }
+
+/* The closer a quote is to the question, the larger it is set (--closeness: 0 to 1). */
+figure { margin: 0 0 2rem; }
+blockquote {
+  margin: 0;
+  font-family: var(--quote);
+  font-size: calc(1.05rem + 1.1rem * var(--closeness));
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+blockquote.long { font-size: 1.15rem; line-height: 1.55; }
+figcaption { margin-top: 0.4rem; color: var(--slate); }
+figcaption b { font-weight: 600; color: var(--ink); }
+
+form {
+  position: sticky;
+  bottom: 0;
+  padding-block: 1rem;
+  background: var(--mist);
+  border-top: 1px solid var(--line);
+}
+.field { display: flex; gap: 0.5rem; }
+.field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--slate);
+  border-radius: 0.6rem;
+  background: var(--paper);
+}
+.field input::placeholder { color: var(--slate); }
+.field button {
+  padding: 0.75rem 1.4rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+button:disabled { opacity: 0.6; cursor: default; }
+
+.credit { margin-block: 0.75rem 0; font-size: 0.8125rem; color: var(--slate); }
+.credit a { color: inherit; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 30rem) {
+  main { padding-top: 2rem; }
+  h1 { font-size: 2.1rem; }
+}
