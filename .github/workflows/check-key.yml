@@ -1,0 +1,13 @@
+name: check-page-key
+on:
+  push:
+    branches: [claude/check-page-key]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/check.sh
