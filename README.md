@@ -2,8 +2,9 @@
 
 Learning RAG with TypeScript and the Qdrant vector database.
 
-The same indexing program is written twice, in TypeScript and in Python. Both embed
-`data/sample-documents.json` with all-MiniLM-L6-v2 and store it in the `documents` collection.
+The same programs are written twice, in TypeScript and in Python. Indexing embeds
+`data/sample-documents.json` with all-MiniLM-L6-v2 and stores it in the `documents` collection.
+Retrieval then finds the stored documents closest to a question.
 
 ## Setup
 
@@ -17,6 +18,7 @@ The same indexing program is written twice, in TypeScript and in Python. Both em
 ```bash
 npm install
 npm run index
+npm run retrieve -- "How do I take time off work?"
 ```
 
 ## Python
@@ -25,4 +27,5 @@ npm run index
 python3 -m venv .venv
 .venv/bin/pip install -r python/requirements.txt
 .venv/bin/python python/indexing.py
+.venv/bin/python python/retrieval.py "How do I take time off work?"
 ```

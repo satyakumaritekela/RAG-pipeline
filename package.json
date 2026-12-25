@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "index": "tsx --env-file=.env src/indexing.ts",
+    "retrieve": "tsx --env-file=.env src/retrieval.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
