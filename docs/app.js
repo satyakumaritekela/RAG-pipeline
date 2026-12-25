@@ -1,6 +1,6 @@
-import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 import { COLLECTION, QDRANT_READ_ONLY_KEY, QDRANT_URL } from "./config.js";
 
+const LIBRARY = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 const MODEL = "Xenova/all-MiniLM-L6-v2"; // must be the same model used for indexing
 const MIN_SCORE = 0.3; // below this, a quote is not really about the question
 
@@ -12,11 +12,20 @@ const chat = document.querySelector("#chat");
 
 // The model (about 23 MB) downloads once, on the first question. The browser then caches it.
 let model;
-function loadModel() {
+async function startModel() {
+  const { env, pipeline } = await import(LIBRARY);
+  // The model is served from this site, so networks that block huggingface.co still work.
+  env.allowLocalModels = true;
+  env.allowRemoteModels = false;
+  env.localModelPath = new URL("./models/", import.meta.url).href;
   // q8 is a compressed version of the indexing model. Its vectors are close enough to compare.
-  model ??= pipeline("feature-extraction", MODEL, { dtype: "q8" }).catch((error) => {
+  return pipeline("feature-extraction", MODEL, { dtype: "q8" });
+}
+
+function loadModel() {
+  model ??= startModel().catch((error) => {
     model = undefined; // allow another try
-    throw error;
+    throw new Error("The language model couldn’t load", { cause: error });
   });
   return model;
 }
@@ -27,6 +36,7 @@ async function retrieve(question) {
   const [vector] = output.tolist();
 
   const response = await fetch(`${QDRANT_URL}/collections/${COLLECTION}/points/query`, {
+    signal: AbortSignal.timeout(20_000),
     method: "POST",
     headers: { "content-type": "application/json", "api-key": QDRANT_READ_ONLY_KEY },
     body: JSON.stringify({
@@ -35,8 +45,10 @@ async function retrieve(question) {
       score_threshold: MIN_SCORE,
       with_payload: true,
     }),
+  }).catch((error) => {
+    throw new Error("The quotes database couldn’t be reached", { cause: error });
   });
-  if (!response.ok) throw new Error(`Qdrant answered ${response.status}`);
+  if (!response.ok) throw new Error(`The quotes database answered with error ${response.status}`);
   return (await response.json()).result.points;
 }
 
@@ -85,7 +97,7 @@ async function ask(question) {
       "p",
       "status",
       QDRANT_READ_ONLY_KEY
-        ? "The search didn’t go through. Check your connection and ask again."
+        ? `${error.message}. Your network may be blocking it: try another connection, then ask again.`
         : "This page isn’t connected yet. Its owner needs to add a read-only Qdrant key to config.js.",
     );
   } finally {

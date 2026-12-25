@@ -54,6 +54,7 @@ npm run quotes:retrieve -- "How do I deal with failure?"
 
 ## Chat page
 
-`docs/` is a static page for GitHub Pages. The embedding model runs in the visitor's browser,
-which then searches Qdrant directly. `docs/config.js` is public, so it may only hold a
+`docs/` is a static page for GitHub Pages. The embedding model
+([all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2), Apache 2.0) is served from
+`docs/models/` and runs in the visitor's browser, which then searches Qdrant directly. `docs/config.js` is public, so it may only hold a
 read-only key. That key can read every collection, so keep private data out of this cluster.
