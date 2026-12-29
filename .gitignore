@@ -9,6 +9,9 @@ dist/
 # Local Qdrant binary and data
 .qdrant/
 
+# Made by step 4: large, and quick to make again
+data/wiki/embeddings/
+
 # Python
 .venv/
 __pycache__/

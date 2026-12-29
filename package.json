@@ -12,6 +12,10 @@
     "wiki:clean": "tsx src/wiki/2-clean.ts",
     "wiki:chunk:fixed": "tsx src/wiki/3-chunk-fixed.ts",
     "wiki:chunk:structured": "tsx src/wiki/3-chunk-structured.ts",
+    "wiki:chunk:parent-child": "tsx src/wiki/3-chunk-parent-child.ts",
+    "wiki:chunk:semantic": "tsx src/wiki/3-chunk-semantic.ts",
+    "wiki:embed": "tsx src/wiki/4-embed.ts",
+    "wiki:evaluate": "tsx src/wiki/evaluate.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

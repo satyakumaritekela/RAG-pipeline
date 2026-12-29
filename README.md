@@ -77,6 +77,11 @@ The titles are in `data/wiki/articles.json`.
 | 2. Clean | `npm run wiki:clean` | `.venv/bin/python python/wiki/step2_clean.py` | `data/wiki/2-clean.json` |
 | 3. Chunk, fixed size | `npm run wiki:chunk:fixed` | `.venv/bin/python python/wiki/step3_chunk_fixed.py` | `data/wiki/chunks/fixed.json`, `sliding.json` |
 | 3. Chunk, structured | `npm run wiki:chunk:structured` | `.venv/bin/python python/wiki/step3_chunk_structured.py` | `data/wiki/chunks/structured.json` |
+| 3. Chunk, parent-child | `npm run wiki:chunk:parent-child` | `.venv/bin/python python/wiki/step3_chunk_parent_child.py` | `data/wiki/chunks/parent-child.json`, `parents.json` |
+| 3. Chunk, semantic | `npm run wiki:chunk:semantic` | `.venv/bin/python python/wiki/step3_chunk_semantic.py` | `data/wiki/chunks/semantic.json` |
+| 4. Embed | `npm run wiki:embed` | `.venv/bin/python python/wiki/step4_embed.py` | `data/wiki/embeddings/` (not in Git) |
+
+`chunking.ts` / `chunking.py` and `embedding.ts` / `embedding.py` hold the code the steps share.
 
 The article text is from Wikipedia and its contributors, under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each article in the output keeps its
@@ -84,3 +89,24 @@ link and revision number.
 
 `data/wiki/questions.json` holds 15 test questions for comparing the chunking methods. Each has an answer
 and `evidence`: exact quotes from the articles. A chunk counts as correct if it contains one of them.
+
+### Which chunks and which model?
+
+Right chunk in the top 5, out of 15 questions, with the mean reciprocal rank (1.00 is perfect) in brackets:
+
+| Chunking | all-MiniLM-L6-v2 | bge-small-en-v1.5 | snowflake-arctic-embed-s |
+|---|---|---|---|
+| Fixed size | 12 (0.54) | 13 (0.55) | 11 (0.54) |
+| Sliding window | 11 (0.53) | 13 (0.62) | 11 (0.51) |
+| Structured | 14 (0.70) | 13 (0.65) | 12 (0.71) |
+| **Parent-child** | **15 (0.77)** | 15 (0.74) | 15 (0.81) |
+| Semantic | 14 (0.51) | 12 (0.55) | 11 (0.63) |
+
+The pipeline uses parent-child chunks with all-MiniLM-L6-v2. Parent-child won with every model, but gives the
+LLM about 1,350 words instead of 500. The models are too close to separate with 15 questions, so the smallest
+one stays. To compare them again:
+
+```bash
+npm run wiki:embed -- all minilm
+npm run wiki:evaluate -- minilm
+```
