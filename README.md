@@ -65,3 +65,16 @@ Live at https://satyakumaritekela.github.io/RAG-pipeline/
 The function is needed because Qdrant Cloud refuses direct calls from web pages, and because a key
 in a web page is public. Its settings, `QDRANT_URL` and `QDRANT_API_KEY`, live in the Vercel project
 `rag-pipeline-search`. After changing `docs/`, change the `?v=` numbers so browsers fetch the update.
+
+## Wikipedia RAG, step by step
+
+A basic RAG pipeline over 10 long Wikipedia articles about space missions, one small file per step.
+The titles are in `data/wiki/articles.json`.
+
+| Step | TypeScript | Python | Output |
+|---|---|---|---|
+| 1. Load | `npm run wiki:load` | `.venv/bin/python python/wiki/step1_load.py` | `data/wiki/1-raw.json` |
+
+The article text is from Wikipedia and its contributors, under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each article in the output keeps its
+link and revision number.
