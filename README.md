@@ -75,7 +75,11 @@ The titles are in `data/wiki/articles.json`.
 |---|---|---|---|
 | 1. Load | `npm run wiki:load` | `.venv/bin/python python/wiki/step1_load.py` | `data/wiki/1-raw.json` |
 | 2. Clean | `npm run wiki:clean` | `.venv/bin/python python/wiki/step2_clean.py` | `data/wiki/2-clean.json` |
+| 3. Chunk, fixed size | `npm run wiki:chunk:fixed` | `.venv/bin/python python/wiki/step3_chunk_fixed.py` | `data/wiki/chunks/fixed.json`, `sliding.json` |
 
 The article text is from Wikipedia and its contributors, under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each article in the output keeps its
 link and revision number.
+
+`data/wiki/questions.json` holds 15 test questions for comparing the chunking methods. Each has an answer
+and `evidence`: exact quotes from the articles. A chunk counts as correct if it contains one of them.

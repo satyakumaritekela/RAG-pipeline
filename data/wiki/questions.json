@@ -1,0 +1,132 @@
+[
+  {
+    "question": "How much Moon rock and soil did the first landing crew bring back?",
+    "answer": "About 21.5 kg (47.5 lb)",
+    "article": "Apollo 11",
+    "evidence": [
+      "collecting 21.5 kg (47.5 lb) of lunar material",
+      "containing 21.55 kilograms (47.5 lb) of lunar surface material"
+    ]
+  },
+  {
+    "question": "Which computer alarm codes went off while Eagle was descending?",
+    "answer": "1201 and 1202",
+    "article": "Apollo 11",
+    "evidence": [
+      "alarms (labeled \"1201\" and \"1202\", respectively)"
+    ]
+  },
+  {
+    "question": "Why was Ken Mattingly replaced before the flight?",
+    "answer": "He had been exposed to rubella",
+    "article": "Apollo 13",
+    "evidence": [
+      "Ken Mattingly, who was grounded after exposure to rubella",
+      "Duke contracted rubella from his son's friend"
+    ]
+  },
+  {
+    "question": "What made the oxygen tank blow up?",
+    "answer": "Stirring the tank ignited damaged wire insulation inside it",
+    "article": "Apollo 13",
+    "evidence": [
+      "A routine stir of an oxygen tank ignited damaged wire insulation inside it"
+    ]
+  },
+  {
+    "question": "When did a human-made object first reach interstellar space?",
+    "answer": "August 25, 2012 (Voyager 1)",
+    "article": "Voyager 1",
+    "evidence": [
+      "entered interstellar space on August 25, 2012",
+      "first spacecraft to cross the heliopause in August 2012",
+      "The generally accepted date of arrival is August 25, 2012",
+      "had reached the interstellar medium in August 2012"
+    ]
+  },
+  {
+    "question": "What dark feature was found on Neptune during the flyby?",
+    "answer": "The Great Dark Spot",
+    "article": "Voyager 2",
+    "evidence": [
+      "Voyager 2 discovered the \"Great Dark Spot\""
+    ]
+  },
+  {
+    "question": "Why was the Saturn orbiter destroyed on purpose?",
+    "answer": "To avoid contaminating Saturn's moons, which might support life",
+    "article": "Cassini–Huygens",
+    "evidence": [
+      "in order to prevent any risk of contaminating Saturn's moons",
+      "to prevent potential contamination of Saturn's moons",
+      "prevent biological contamination to any of the moons of Saturn"
+    ]
+  },
+  {
+    "question": "When did India land near the Moon's south pole?",
+    "answer": "23 August 2023",
+    "article": "Chandrayaan-3",
+    "evidence": [
+      "touched down near the lunar south pole, at 69°S, on 23 August 2023"
+    ]
+  },
+  {
+    "question": "Which element did the Pragyan rover confirm in the lunar soil?",
+    "answer": "Sulfur",
+    "article": "Chandrayaan-3",
+    "evidence": [
+      "confirmed the presence of sulfur in the lunar surface"
+    ]
+  },
+  {
+    "question": "What secret message do the rover's wheels leave in the Martian sand?",
+    "answer": "JPL, in Morse code",
+    "article": "Curiosity (rover)",
+    "evidence": [
+      "The pattern itself is Morse code for \"JPL\""
+    ]
+  },
+  {
+    "question": "What fuel does Curiosity use to make electricity?",
+    "answer": "Plutonium-238 dioxide",
+    "article": "Curiosity (rover)",
+    "evidence": [
+      "fueled by 4.8 kg (11 lb) of plutonium-238 dioxide",
+      "radioactive isotopes, such as plutonium-238"
+    ]
+  },
+  {
+    "question": "How much oxygen did MOXIE make on Mars in total?",
+    "answer": "122 grams",
+    "article": "Perseverance (rover)",
+    "evidence": [
+      "produced 122 grams of oxygen from carbon dioxide"
+    ]
+  },
+  {
+    "question": "Which instrument was given up to make room for Hubble's corrective optics?",
+    "answer": "The High Speed Photometer",
+    "article": "Hubble Space Telescope",
+    "evidence": [
+      "astronomers selected the High Speed Photometer to be sacrificed",
+      "the High Speed Photometer was replaced with the COSTAR corrective optics package"
+    ]
+  },
+  {
+    "question": "Why is Webb's mirror covered in gold?",
+    "answer": "Gold reflects infrared light well",
+    "article": "James Webb Space Telescope",
+    "evidence": [
+      "gold coating to provide infrared reflectivity"
+    ]
+  },
+  {
+    "question": "How many layers does Webb's sunshield have?",
+    "answer": "Five",
+    "article": "James Webb Space Telescope",
+    "evidence": [
+      "Its five-layer sunshield",
+      "The sunshield consists of five layers"
+    ]
+  }
+]

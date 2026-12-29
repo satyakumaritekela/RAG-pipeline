@@ -10,6 +10,7 @@
     "quotes:retrieve": "tsx --env-file=.env src/quotes-retrieval.ts",
     "wiki:load": "tsx src/wiki/1-load.ts",
     "wiki:clean": "tsx src/wiki/2-clean.ts",
+    "wiki:chunk:fixed": "tsx src/wiki/3-chunk-fixed.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
