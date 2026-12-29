@@ -74,6 +74,7 @@ The titles are in `data/wiki/articles.json`.
 | Step | TypeScript | Python | Output |
 |---|---|---|---|
 | 1. Load | `npm run wiki:load` | `.venv/bin/python python/wiki/step1_load.py` | `data/wiki/1-raw.json` |
+| 2. Clean | `npm run wiki:clean` | `.venv/bin/python python/wiki/step2_clean.py` | `data/wiki/2-clean.json` |
 
 The article text is from Wikipedia and its contributors, under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each article in the output keeps its
