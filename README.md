@@ -80,6 +80,7 @@ The titles are in `data/wiki/articles.json`.
 | 3. Chunk, parent-child | `npm run wiki:chunk:parent-child` | `.venv/bin/python python/wiki/step3_chunk_parent_child.py` | `data/wiki/chunks/parent-child.json`, `parents.json` |
 | 3. Chunk, semantic | `npm run wiki:chunk:semantic` | `.venv/bin/python python/wiki/step3_chunk_semantic.py` | `data/wiki/chunks/semantic.json` |
 | 4. Embed | `npm run wiki:embed` | `.venv/bin/python python/wiki/step4_embed.py` | `data/wiki/embeddings/` (not in Git) |
+| 5. Store | `npm run wiki:store` | `.venv/bin/python python/wiki/step5_store.py` | the `wiki` collection in Qdrant |
 
 `chunking.ts` / `chunking.py` and `embedding.ts` / `embedding.py` hold the code the steps share.
 
