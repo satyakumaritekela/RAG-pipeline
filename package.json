@@ -11,6 +11,7 @@
     "wiki:load": "tsx src/wiki/1-load.ts",
     "wiki:clean": "tsx src/wiki/2-clean.ts",
     "wiki:chunk:fixed": "tsx src/wiki/3-chunk-fixed.ts",
+    "wiki:chunk:structured": "tsx src/wiki/3-chunk-structured.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

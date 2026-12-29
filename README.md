@@ -76,6 +76,7 @@ The titles are in `data/wiki/articles.json`.
 | 1. Load | `npm run wiki:load` | `.venv/bin/python python/wiki/step1_load.py` | `data/wiki/1-raw.json` |
 | 2. Clean | `npm run wiki:clean` | `.venv/bin/python python/wiki/step2_clean.py` | `data/wiki/2-clean.json` |
 | 3. Chunk, fixed size | `npm run wiki:chunk:fixed` | `.venv/bin/python python/wiki/step3_chunk_fixed.py` | `data/wiki/chunks/fixed.json`, `sliding.json` |
+| 3. Chunk, structured | `npm run wiki:chunk:structured` | `.venv/bin/python python/wiki/step3_chunk_structured.py` | `data/wiki/chunks/structured.json` |
 
 The article text is from Wikipedia and its contributors, under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each article in the output keeps its
