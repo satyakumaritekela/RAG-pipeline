@@ -7,7 +7,7 @@ import sys
 import uuid
 from pathlib import Path
 
-from qdrant_client.models import Distance, Filter, HasIdCondition, PointStruct, VectorParams
+from qdrant_client.models import Distance, Filter, HasIdCondition, PayloadSchemaType, PointStruct, VectorParams
 
 from chunking import DATA
 from embedding import DEFAULT_MODEL
@@ -58,6 +58,8 @@ if not exists:
         vectors_config=VectorParams(size=len(rows[0]["vector"]), distance=Distance.COSINE),
     )
 print(f'Collection "{COLLECTION}" {"already exists" if exists else "created"}.')
+# Step 6 groups the results by parent. Qdrant needs an index on that field, like a database column.
+client.create_payload_index(COLLECTION, "parentId", field_schema=PayloadSchemaType.KEYWORD, wait=True)
 
 for start in range(0, len(points), BATCH_SIZE):
     client.upsert(COLLECTION, wait=True, points=points[start : start + BATCH_SIZE])

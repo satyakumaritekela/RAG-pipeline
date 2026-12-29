@@ -81,8 +81,9 @@ The titles are in `data/wiki/articles.json`.
 | 3. Chunk, semantic | `npm run wiki:chunk:semantic` | `.venv/bin/python python/wiki/step3_chunk_semantic.py` | `data/wiki/chunks/semantic.json` |
 | 4. Embed | `npm run wiki:embed` | `.venv/bin/python python/wiki/step4_embed.py` | `data/wiki/embeddings/` (not in Git) |
 | 5. Store | `npm run wiki:store` | `.venv/bin/python python/wiki/step5_store.py` | the `wiki` collection in Qdrant |
+| 6. Retrieve | `npm run wiki:retrieve -- "Why was Cassini destroyed?"` | `.venv/bin/python python/wiki/step6_retrieve.py "Why was Cassini destroyed?"` | the 5 best texts with their sources |
 
-`chunking.ts` / `chunking.py` and `embedding.ts` / `embedding.py` hold the code the steps share.
+`chunking.ts` / `chunking.py`, `embedding.ts` / `embedding.py`, and `retrieval.ts` / `retrieval.py` hold the code the steps share.
 
 The article text is from Wikipedia and its contributors, under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each article in the output keeps its

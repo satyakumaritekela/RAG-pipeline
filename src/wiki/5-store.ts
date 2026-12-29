@@ -52,6 +52,8 @@ if (!exists) {
   await client.createCollection(COLLECTION, { vectors: { size: rows[0].vector.length, distance: "Cosine" } });
 }
 console.log(`Collection "${COLLECTION}" ${exists ? "already exists" : "created"}.`);
+// Step 6 groups the results by parent. Qdrant needs an index on that field, like a database column.
+await client.createPayloadIndex(COLLECTION, { field_name: "parentId", field_schema: "keyword", wait: true });
 
 for (let start = 0; start < points.length; start += BATCH_SIZE) {
   await client.upsert(COLLECTION, { wait: true, points: points.slice(start, start + BATCH_SIZE) });
