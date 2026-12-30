@@ -23,12 +23,25 @@ def read(path: str):
     return json.loads((DATA / path).read_text("utf-8"))
 
 
-chunks = read("chunks/parent-child.json")
-rows = read(f"embeddings/{DEFAULT_MODEL}/parent-child.json")
+def read_both(folder: str, name: str) -> list[dict]:
+    """Wikipedia and the PDF go into one collection, so one search covers both."""
+    return read(f"{folder}/{name}.json") + read(f"{folder}/pdf-{name}.json")
+
+
+chunks = read_both("chunks", "parent-child")
+rows = read_both(f"embeddings/{DEFAULT_MODEL}", "parent-child")
 if [row["id"] for row in rows] != [chunk["id"] for chunk in chunks]:
     raise SystemExit("The chunks have changed. Run step 4 again first.")
-parents = {parent["id"]: parent["text"] for parent in read("chunks/parents.json")}
+parents = {parent["id"]: parent["text"] for parent in read_both("chunks", "parents")}
 revisions = {article["title"]: article["revision"] for article in read("2-clean.json")}
+
+
+
+def source_url(chunk: dict) -> str:
+    """The exact source: the PDF's page, or the version of the article that was used, because articles change."""
+    revision = revisions.get(chunk["title"])
+    return f"{chunk['url']}?oldid={revision}" if revision else chunk["url"]
+
 
 points = [
     PointStruct(
@@ -39,8 +52,7 @@ points = [
         payload={
             "title": chunk["title"],
             "heading": chunk["heading"],
-            "url": chunk["url"],
-            "revision": revisions[chunk["title"]],  # the exact version of the article, which may change later
+            "url": source_url(chunk),
             "text": chunk["text"],  # the small piece that was searched
             "parentId": chunk["parent"],
             "parentText": parents[chunk["parent"]],  # the bigger piece the LLM will read

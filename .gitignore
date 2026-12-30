@@ -12,6 +12,9 @@ dist/
 # Made by step 4: large, and quick to make again
 data/wiki/embeddings/
 
+# The raw PDF text has people's phone numbers and emails. Step 2 leaves them out.
+data/wiki/1-raw-pdf.json
+
 # Python
 .venv/
 __pycache__/

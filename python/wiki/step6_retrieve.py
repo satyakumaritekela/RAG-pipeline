@@ -13,7 +13,7 @@ sources = retrieve(question)
 
 print(f"Question: {question}\n")
 if not sources:
-    print("Nothing in the articles is close enough to this question.")
+    print("Nothing in the documents is close enough to this question.")
 for i, source in enumerate(sources, 1):
     print(f"[{i}] {source['score']:.3f}  {source['title']} > {source['heading']}")
     print("    " + " ".join(source["text"].split("\n")[1:]))  # without the label, which is printed above

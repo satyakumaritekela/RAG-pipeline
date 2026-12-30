@@ -68,16 +68,18 @@ in a web page is public. Its settings, `QDRANT_URL` and `QDRANT_API_KEY`, live i
 
 ## Wikipedia RAG, step by step
 
-A basic RAG pipeline over 10 long Wikipedia articles about space missions, one small file per step.
-The titles are in `data/wiki/articles.json`.
+A basic RAG pipeline over 10 long Wikipedia articles about space missions and one PDF, NASA's Artemis I
+Press Kit. There is one small file per step. The article titles are in `data/wiki/articles.json`.
 
 | Step | TypeScript | Python | Output |
 |---|---|---|---|
 | 1. Load | `npm run wiki:load` | `.venv/bin/python python/wiki/step1_load.py` | `data/wiki/1-raw.json` |
 | 2. Clean | `npm run wiki:clean` | `.venv/bin/python python/wiki/step2_clean.py` | `data/wiki/2-clean.json` |
+| 1. Load the PDF | `npm run wiki:load:pdf` | `.venv/bin/python python/wiki/step1_load_pdf.py` | `data/wiki/1-raw-pdf.json` (not in Git) |
+| 2. Clean the PDF | `npm run wiki:clean:pdf` | `.venv/bin/python python/wiki/step2_clean_pdf.py` | `data/wiki/2-clean-pdf.json` |
 | 3. Chunk, fixed size | `npm run wiki:chunk:fixed` | `.venv/bin/python python/wiki/step3_chunk_fixed.py` | `data/wiki/chunks/fixed.json`, `sliding.json` |
 | 3. Chunk, structured | `npm run wiki:chunk:structured` | `.venv/bin/python python/wiki/step3_chunk_structured.py` | `data/wiki/chunks/structured.json` |
-| 3. Chunk, parent-child | `npm run wiki:chunk:parent-child` | `.venv/bin/python python/wiki/step3_chunk_parent_child.py` | `data/wiki/chunks/parent-child.json`, `parents.json` |
+| 3. Chunk, parent-child | `npm run wiki:chunk:parent-child` | `.venv/bin/python python/wiki/step3_chunk_parent_child.py` | `data/wiki/chunks/parent-child.json`, `parents.json`, and `pdf-` versions |
 | 3. Chunk, semantic | `npm run wiki:chunk:semantic` | `.venv/bin/python python/wiki/step3_chunk_semantic.py` | `data/wiki/chunks/semantic.json` |
 | 4. Embed | `npm run wiki:embed` | `.venv/bin/python python/wiki/step4_embed.py` | `data/wiki/embeddings/` (not in Git) |
 | 5. Store | `npm run wiki:store` | `.venv/bin/python python/wiki/step5_store.py` | the `wiki` collection in Qdrant |
@@ -92,6 +94,7 @@ link and revision number.
 
 `data/wiki/questions.json` holds 15 test questions for comparing the chunking methods. Each has an answer
 and `evidence`: exact quotes from the articles. A chunk counts as correct if it contains one of them.
+`questions-pdf.json` has 8 more about the PDF.
 
 ### Which chunks and which model?
 

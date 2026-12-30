@@ -4,7 +4,7 @@ import { DEFAULT_MODEL, embedQuestions } from "./embedding.js";
 
 const COLLECTION = "wiki";
 const LIMIT = 5; // parent texts for the LLM
-// Measured with MiniLM: unrelated questions scored 0.25 at most, correct texts 0.50 at least.
+// Measured with MiniLM: unrelated questions scored 0.25 at most, correct texts 0.43 at least.
 // Another model needs its own number.
 const MIN_SCORE = 0.35;
 
@@ -12,7 +12,7 @@ export type Source = {
   score: number;
   title: string;
   heading: string;
-  url: string; // the exact version of the article that was stored
+  url: string; // the exact version of the article, or the page of the PDF
   text: string; // the small child that matched
   parentText: string; // what the LLM reads
 };
@@ -38,7 +38,7 @@ export async function retrieve(question: string): Promise<Source[]> {
 
   // 4. Keep what the LLM and the reader need
   return groups.map(({ hits: [best] }) => {
-    const { title, heading, url, revision, text, parentText } = best.payload as Record<string, string>;
-    return { score: best.score, title, heading, url: `${url}?oldid=${revision}`, text, parentText };
+    const { title, heading, url, text, parentText } = best.payload as Record<string, string>;
+    return { score: best.score, title, heading, url, text, parentText };
   });
 }

@@ -11,12 +11,17 @@ const BATCH_SIZE = 128;
 
 const read = async (path: string) => JSON.parse(await readFile(`data/wiki/${path}`, "utf8"));
 
-const chunks: Chunk[] = await read("chunks/parent-child.json");
-const rows: { id: string; vector: number[] }[] = await read(`embeddings/${DEFAULT_MODEL}/parent-child.json`);
+// Wikipedia and the PDF go into one collection, so one search covers both
+const readBoth = async (folder: string, name: string) => [
+  ...(await read(`${folder}/${name}.json`)),
+  ...(await read(`${folder}/pdf-${name}.json`)),
+];
+const chunks: Chunk[] = await readBoth("chunks", "parent-child");
+const rows: { id: string; vector: number[] }[] = await readBoth(`embeddings/${DEFAULT_MODEL}`, "parent-child");
 if (rows.length !== chunks.length || rows.some(({ id }, i) => id !== chunks[i].id)) {
   throw new Error("The chunks have changed. Run step 4 again first.");
 }
-const parents = new Map<string, string>((await read("chunks/parents.json")).map((p: Chunk) => [p.id, p.text]));
+const parents = new Map<string, string>((await readBoth("chunks", "parents")).map((p: Chunk) => [p.id, p.text]));
 const revisions = new Map<string, number>(
   (await read("2-clean.json")).map((article: { title: string; revision: number }) => [article.title, article.revision]),
 );
@@ -37,8 +42,8 @@ const points = chunks.map((chunk, i) => ({
   payload: {
     title: chunk.title,
     heading: chunk.heading,
-    url: chunk.url,
-    revision: revisions.get(chunk.title)!, // the exact version of the article, which may change later
+    // The exact source: the PDF's page, or the version of the article that was used, because articles change
+    url: revisions.has(chunk.title) ? `${chunk.url}?oldid=${revisions.get(chunk.title)}` : chunk.url,
     text: chunk.text, // the small piece that was searched
     parentId: chunk.parent!,
     parentText: parents.get(chunk.parent!)!, // the bigger piece the LLM will read

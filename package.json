@@ -10,6 +10,8 @@
     "quotes:retrieve": "tsx --env-file=.env src/quotes-retrieval.ts",
     "wiki:load": "tsx src/wiki/1-load.ts",
     "wiki:clean": "tsx src/wiki/2-clean.ts",
+    "wiki:load:pdf": "tsx src/wiki/1-load-pdf.ts",
+    "wiki:clean:pdf": "tsx src/wiki/2-clean-pdf.ts",
     "wiki:chunk:fixed": "tsx src/wiki/3-chunk-fixed.ts",
     "wiki:chunk:structured": "tsx src/wiki/3-chunk-structured.ts",
     "wiki:chunk:parent-child": "tsx src/wiki/3-chunk-parent-child.ts",
@@ -24,6 +26,7 @@
   "dependencies": {
     "@google/genai": "^3.12.0",
     "@huggingface/transformers": "^4.3.2",
+    "@hyzyla/pdfium": "^3.0.1",
     "@qdrant/js-client-rest": "^1.21.0"
   },
   "devDependencies": {

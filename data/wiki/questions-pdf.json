@@ -1,0 +1,67 @@
+[
+  {
+    "question": "How strong can the wind be when rolling the rocket to the launch pad?",
+    "answer": "At most 40 knots",
+    "article": "Artemis I Press Kit",
+    "evidence": [
+      "if the peak winds exceed 40 knots in the launch area during rollout"
+    ]
+  },
+  {
+    "question": "Can Artemis I launch in the rain?",
+    "answer": "No",
+    "article": "Artemis I Press Kit",
+    "evidence": [
+      "Do not launch through precipitation"
+    ]
+  },
+  {
+    "question": "How heavy is one of the Artemis I CubeSats?",
+    "answer": "About 25 pounds (11 kg)",
+    "article": "Artemis I Press Kit",
+    "evidence": [
+      "weigh about 25 pounds (11 kilograms) each"
+    ]
+  },
+  {
+    "question": "Who sits in the commander's seat of Orion on Artemis I?",
+    "answer": "A manikin named Commander Moonikin Campos",
+    "article": "Artemis I Press Kit",
+    "evidence": [
+      "A suited manikin named Commander Moonikin Campos"
+    ]
+  },
+  {
+    "question": "Which company builds the SLS core stage?",
+    "answer": "Boeing",
+    "article": "Artemis I Press Kit",
+    "evidence": [
+      "Boeing is the lead contractor for the design, development, test, and production of the SLS core stage"
+    ]
+  },
+  {
+    "question": "Who is the Artemis I mission manager?",
+    "answer": "Mike Sarafin",
+    "article": "Artemis I Press Kit",
+    "evidence": [
+      "Mission Manager: Mike Sarafin",
+      "Mike Sarafin is the Artemis mission manager"
+    ]
+  },
+  {
+    "question": "Where do the solid rocket boosters land after launch?",
+    "answer": "In the Atlantic Ocean, about 140 miles off Florida",
+    "article": "Artemis I Press Kit",
+    "evidence": [
+      "will fall into the Atlantic Ocean about 140 miles"
+    ]
+  },
+  {
+    "question": "How close does Orion fly to the Moon's surface?",
+    "answer": "About 60 miles (97 km)",
+    "article": "Artemis I Press Kit",
+    "evidence": [
+      "Orion will fly about 60 miles (97 kilometers) above the surface of the Moon"
+    ]
+  }
+]

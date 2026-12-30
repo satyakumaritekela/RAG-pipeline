@@ -1,7 +1,6 @@
 // Shared by the chunkers that follow the structure of the text.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
-const INPUT = "data/wiki/2-clean.json";
 const OUTPUT = "data/wiki/chunks";
 export const SIZE = 130; // words, the same limit for every method, so the comparison is fair
 
@@ -42,10 +41,10 @@ export const toSentences = (text: string) => text.split(PARAGRAPH.at).flatMap((l
 // The label says what "it" or "the rover" means, and is embedded together with the text.
 export const labelOf = (section: Section) => `${section.title} > ${section.heading}`;
 
-export async function loadSections(): Promise<Section[]> {
-  const articles: { title: string; url: string; sections: { heading: string; text: string }[] }[] = JSON.parse(
-    await readFile(INPUT, "utf8"),
-  );
+// A PDF section has its own url, with the page number. It replaces the url of the document.
+export async function loadSections(file = "2-clean.json"): Promise<Section[]> {
+  const articles: { title: string; url: string; sections: { heading: string; text: string; url?: string }[] }[] =
+    JSON.parse(await readFile(`data/wiki/${file}`, "utf8"));
   return articles.flatMap(({ title, url, sections }) => sections.map((section) => ({ title, url, ...section })));
 }
 

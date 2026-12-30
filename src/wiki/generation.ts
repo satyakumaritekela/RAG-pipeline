@@ -4,7 +4,7 @@ import { retrieve, type Source } from "./retrieval.js";
 
 const MODEL = "gemini-3.5-flash-lite";
 const TIMEOUT = 20_000; // milliseconds: better to fail than to leave someone waiting
-export const NO_ANSWER = "I don't know. The articles don't answer this.";
+export const NO_ANSWER = "I don't know. The documents don't answer this.";
 
 const INSTRUCTIONS = `You answer questions about space missions using only the numbered sources you are given.
 - Use only facts from the sources, never your own knowledge, even if you know the answer.

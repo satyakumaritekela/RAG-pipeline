@@ -10,7 +10,7 @@ from connection import connect  # noqa: E402  (python/connection.py, one folder 
 
 COLLECTION = "wiki"
 LIMIT = 5  # parent texts for the LLM
-# Measured with MiniLM: unrelated questions scored 0.25 at most, correct texts 0.50 at least.
+# Measured with MiniLM: unrelated questions scored 0.25 at most, correct texts 0.43 at least.
 # Another model needs its own number.
 MIN_SCORE = 0.35
 
@@ -45,8 +45,7 @@ def retrieve(question: str) -> list[dict]:
                 "score": best.score,
                 "title": best.payload["title"],
                 "heading": best.payload["heading"],
-                # the exact version of the article that was stored
-                "url": f"{best.payload['url']}?oldid={best.payload['revision']}",
+                "url": best.payload["url"],  # the exact version of the article, or the page of the PDF
                 "text": best.payload["text"],  # the small child that matched
                 "parentText": best.payload["parentText"],  # what the LLM reads
             }

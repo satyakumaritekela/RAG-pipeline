@@ -9,7 +9,7 @@ from retrieval import retrieve
 
 MODEL = "gemini-3.5-flash-lite"
 TIMEOUT = 20  # seconds: better to fail than to leave someone waiting
-NO_ANSWER = "I don't know. The articles don't answer this."
+NO_ANSWER = "I don't know. The documents don't answer this."
 
 INSTRUCTIONS = f"""You answer questions about space missions using only the numbered sources you are given.
 - Use only facts from the sources, never your own knowledge, even if you know the answer.

@@ -47,8 +47,9 @@ def label_of(section: dict) -> str:
     return f"{section['title']} > {section['heading']}"
 
 
-def load_sections() -> list[dict]:
-    articles = json.loads((DATA / "2-clean.json").read_text("utf-8"))
+def load_sections(file: str = "2-clean.json") -> list[dict]:
+    """A PDF section has its own url, with the page number. It replaces the url of the document."""
+    articles = json.loads((DATA / file).read_text("utf-8"))
     return [
         {"title": article["title"], "url": article["url"], **section}
         for article in articles
