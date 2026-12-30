@@ -82,6 +82,7 @@ The titles are in `data/wiki/articles.json`.
 | 4. Embed | `npm run wiki:embed` | `.venv/bin/python python/wiki/step4_embed.py` | `data/wiki/embeddings/` (not in Git) |
 | 5. Store | `npm run wiki:store` | `.venv/bin/python python/wiki/step5_store.py` | the `wiki` collection in Qdrant |
 | 6. Retrieve | `npm run wiki:retrieve -- "Why was Cassini destroyed?"` | `.venv/bin/python python/wiki/step6_retrieve.py "Why was Cassini destroyed?"` | the 5 best texts with their sources |
+| 7. Generate | `npm run wiki:ask -- "Why was Cassini destroyed?"` | `.venv/bin/python python/wiki/step7_generate.py "Why was Cassini destroyed?"` | an answer with its sources, written by Gemini |
 
 `chunking.ts` / `chunking.py`, `embedding.ts` / `embedding.py`, and `retrieval.ts` / `retrieval.py` hold the code the steps share.
 

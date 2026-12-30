@@ -1,3 +1,4 @@
 qdrant-client==1.21.0
 fastembed==0.10.0
 python-dotenv==1.2.4
+google-genai==3.12.0

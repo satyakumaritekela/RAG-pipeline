@@ -17,10 +17,12 @@
     "wiki:embed": "tsx src/wiki/4-embed.ts",
     "wiki:store": "tsx --env-file=.env src/wiki/5-store.ts",
     "wiki:retrieve": "tsx --env-file=.env src/wiki/6-retrieve.ts",
+    "wiki:ask": "tsx --env-file=.env src/wiki/7-generate.ts",
     "wiki:evaluate": "tsx src/wiki/evaluate.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@google/genai": "^3.12.0",
     "@huggingface/transformers": "^4.3.2",
     "@qdrant/js-client-rest": "^1.21.0"
   },
