@@ -1,2 +1,5 @@
-// The function in server/api/search.js. It holds the Qdrant key, so no secret belongs in this public file.
-export const SEARCH_URL = "https://rag-pipeline-search.vercel.app/api/search";
+// The functions in server/api. They hold the keys, so no secret belongs in this public file.
+const API = "https://rag-pipeline-search.vercel.app/api";
+export const SEARCH_URL = `${API}/search`;
+export const REWRITE_URL = `${API}/rewrite`;
+export const ANSWER_URL = `${API}/answer`;

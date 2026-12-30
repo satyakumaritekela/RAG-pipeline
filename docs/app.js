@@ -1,7 +1,6 @@
-import { SEARCH_URL } from "./config.js?v=4e9bd5a6";
+import { SEARCH_URL } from "./config.js?v=c8759193";
+import { embed, isLoaded } from "./model.js?v=c8759193";
 
-const LIBRARY = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
-const MODEL = "Xenova/all-MiniLM-L6-v2"; // must be the same model used for indexing
 const MIN_SCORE = 0.3; // the lowest score the server returns, used to size the quotes
 
 const form = document.querySelector("#form");
@@ -10,30 +9,8 @@ const askButton = document.querySelector("#ask");
 const starters = document.querySelector("#starters");
 const chat = document.querySelector("#chat");
 
-// The model (about 23 MB) downloads once, on the first question. The browser then caches it.
-let model;
-async function startModel() {
-  const { env, pipeline } = await import(LIBRARY);
-  // The model is served from this site, so networks that block huggingface.co still work.
-  env.allowLocalModels = true;
-  env.allowRemoteModels = false;
-  env.localModelPath = "./models/"; // must stay relative: the library skips full URLs here
-  // q8 is a compressed version of the indexing model. Its vectors are close enough to compare.
-  return pipeline("feature-extraction", MODEL, { dtype: "q8" });
-}
-
-function loadModel() {
-  model ??= startModel().catch((error) => {
-    model = undefined; // allow another try
-    throw new Error("The language model couldn’t load", { cause: error });
-  });
-  return model;
-}
-
 async function retrieve(question) {
-  const embed = await loadModel();
-  const output = await embed([question], { pooling: "mean", normalize: true });
-  const [vector] = output.tolist();
+  const vector = await embed(question, "./models/");
 
   const response = await fetch(SEARCH_URL, {
     signal: AbortSignal.timeout(20_000),
@@ -78,7 +55,7 @@ async function ask(question) {
   starters.hidden = true;
   const bubble = add(chat, "p", "question", question);
   const answer = add(chat, "div", "answer");
-  const firstTime = !model;
+  const firstTime = !isLoaded();
   add(answer, "p", "status", firstTime ? "Loading the language model. This happens once…" : "Searching…");
   bubble.scrollIntoView({ block: "end" });
   try {
