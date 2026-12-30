@@ -1,0 +1,124 @@
+[
+  {
+    "question": "why kill cassini",
+    "history": [],
+    "evidence": [
+      "in order to prevent any risk of contaminating Saturn's moons",
+      "to prevent potential contamination of Saturn's moons",
+      "prevent biological contamination to any of the moons of Saturn"
+    ]
+  },
+  {
+    "question": "apolo 13 tank boom reason??",
+    "history": [],
+    "evidence": [
+      "A routine stir of an oxygen tank ignited damaged wire insulation inside it"
+    ]
+  },
+  {
+    "question": "jwst mirror gold why",
+    "history": [],
+    "evidence": [
+      "gold coating to provide infrared reflectivity"
+    ]
+  },
+  {
+    "question": "rover wheels hidden msg",
+    "history": [],
+    "evidence": [
+      "The pattern itself is Morse code for \"JPL\""
+    ]
+  },
+  {
+    "question": "v1 interstellar date",
+    "history": [],
+    "evidence": [
+      "entered interstellar space on August 25, 2012",
+      "first spacecraft to cross the heliopause in August 2012",
+      "The generally accepted date of arrival is August 25, 2012",
+      "had reached the interstellar medium in August 2012"
+    ]
+  },
+  {
+    "question": "hst corrective optics what got removed",
+    "history": [],
+    "evidence": [
+      "astronomers selected the High Speed Photometer to be sacrificed",
+      "the High Speed Photometer was replaced with the COSTAR corrective optics package"
+    ]
+  },
+  {
+    "question": "When did it land?",
+    "history": [
+      {
+        "question": "What is Chandrayaan-3?",
+        "answer": "Chandrayaan-3 is ISRO's third lunar exploration mission."
+      }
+    ],
+    "evidence": [
+      "touched down near the lunar south pole, at 69°S, on 23 August 2023"
+    ]
+  },
+  {
+    "question": "And what did its rover find in the soil?",
+    "history": [
+      {
+        "question": "When did Chandrayaan-3 land?",
+        "answer": "It landed on 23 August 2023."
+      }
+    ],
+    "evidence": [
+      "confirmed the presence of sulfur in the lunar surface"
+    ]
+  },
+  {
+    "question": "How much oxygen did it make?",
+    "history": [
+      {
+        "question": "What is MOXIE?",
+        "answer": "MOXIE is an experiment on the Perseverance rover that makes oxygen from carbon dioxide."
+      }
+    ],
+    "evidence": [
+      "produced 122 grams of oxygen from carbon dioxide"
+    ]
+  },
+  {
+    "question": "Who sat in the commander's seat?",
+    "history": [
+      {
+        "question": "What was Artemis I?",
+        "answer": "Artemis I was an uncrewed test flight of the SLS rocket and Orion spacecraft."
+      }
+    ],
+    "evidence": [
+      "A suited manikin named Commander Moonikin Campos"
+    ]
+  },
+  {
+    "question": "How many layers does it have?",
+    "history": [
+      {
+        "question": "What protects Webb from the Sun?",
+        "answer": "A sunshield protects Webb from the heat of the Sun, Earth and Moon."
+      }
+    ],
+    "evidence": [
+      "Its five-layer sunshield",
+      "The sunshield consists of five layers"
+    ]
+  },
+  {
+    "question": "Why was he replaced?",
+    "history": [
+      {
+        "question": "Who was the original command module pilot of Apollo 13?",
+        "answer": "Ken Mattingly was the original command module pilot."
+      }
+    ],
+    "evidence": [
+      "Ken Mattingly, who was grounded after exposure to rubella",
+      "Duke contracted rubella from his son's friend"
+    ]
+  }
+]

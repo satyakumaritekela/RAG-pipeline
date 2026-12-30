@@ -1,14 +1,11 @@
 """Asks Gemini to answer a question from the retrieved texts only."""
 
-import os
 import re
 
-from google import genai
-
+from gemini import ask_gemini
 from retrieval import retrieve
+from rewriting import rewrite
 
-MODEL = "gemini-3.5-flash-lite"
-TIMEOUT = 20  # seconds: better to fail than to leave someone waiting
 NO_ANSWER = "I don't know. The documents don't answer this."
 
 INSTRUCTIONS = f"""You answer questions about space missions using only the numbered sources you are given.
@@ -26,29 +23,19 @@ def build_prompt(question: str, sources: list[dict]) -> str:
     return "\n\n".join(texts) + f"\n\nQuestion: {question}"
 
 
-def answer(question: str) -> dict:
-    # 1. Retrieve. With no good texts there is nothing to answer from, so don't pay for an LLM call.
-    sources = retrieve(question)
+def answer(question: str, history: list[dict] | None = None) -> dict:
+    # 1. Rewrite, so a follow-up or a vague question can be searched
+    query = rewrite(question, history)
+
+    # 2. Retrieve. With no good texts there is nothing to answer from, so don't pay for an LLM call.
+    sources = retrieve(query)
     if not sources:
-        return {"text": NO_ANSWER, "sources": []}
+        return {"query": query, "text": NO_ANSWER, "sources": []}
 
-    # 2. Generate. retrieve() has already loaded .env.
-    if not os.getenv("GEMINI_API_KEY"):
-        raise SystemExit("GEMINI_API_KEY is missing. Add it to .env first.")
-    gemini = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    interaction = gemini.interactions.create(
-        model=MODEL,
-        system_instruction=INSTRUCTIONS,
-        input=build_prompt(question, sources),
-        generation_config={"thinking_level": "low"},  # the answer is in the texts, so little thinking is needed
-        store=False,  # don't keep the conversation on Google's servers
-        timeout=TIMEOUT,
-    )
-    text = (interaction.output_text or "").strip()
-    if not text:
-        raise RuntimeError("Gemini returned no text.")
+    # 3. Generate
+    text = ask_gemini(INSTRUCTIONS, build_prompt(query, sources))
 
-    # 3. Return only the sources the answer really cites: "[1]" or "[1, 3]"
+    # 4. Return only the sources the answer really cites: "[1]" or "[1, 3]"
     cited = {int(number) for group in re.findall(r"\[([\d,\s]+)\]", text) for number in re.findall(r"\d+", group)}
     numbered = [{**source, "number": i} for i, source in enumerate(sources, 1)]
-    return {"text": text, "sources": [source for source in numbered if source["number"] in cited]}
+    return {"query": query, "text": text, "sources": [source for source in numbered if source["number"] in cited]}
