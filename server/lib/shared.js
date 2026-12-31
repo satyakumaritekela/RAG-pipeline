@@ -24,7 +24,7 @@ export class BusyError extends Error {}
 export async function askGemini(instructions, message, timeout) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY is not set");
-  const response = await fetch(GEMINI_URL, {
+  const request = {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -35,8 +35,14 @@ export async function askGemini(instructions, message, timeout) {
         { role: "user", content: message },
       ],
     }),
-    signal: AbortSignal.timeout(timeout),
-  });
+    signal: AbortSignal.timeout(timeout), // covers both tries
+  };
+  let response = await fetch(GEMINI_URL, request);
+  if (response.status >= 500) {
+    // Gemini is sometimes overloaded for a moment, so wait a second and try once more
+    await new Promise((resolve) => setTimeout(resolve, 1_000));
+    response = await fetch(GEMINI_URL, request);
+  }
   if (response.status === 429) throw new BusyError("Gemini's limit for this minute or day is used up");
   if (!response.ok) throw new Error(`Gemini answered ${response.status}`);
   const text = (await response.json()).choices?.[0]?.message?.content?.trim();
