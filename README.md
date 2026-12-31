@@ -52,7 +52,9 @@ npm run quotes:retrieve -- "How do I deal with failure?"
 .venv/bin/python python/quotes_retrieval.py "How do I deal with failure?"
 ```
 
-## Chat page
+## Chat pages
+
+### Quotes
 
 Live at https://satyakumaritekela.github.io/RAG-pipeline/
 
@@ -65,6 +67,17 @@ Live at https://satyakumaritekela.github.io/RAG-pipeline/
 The function is needed because Qdrant Cloud refuses direct calls from web pages, and because a key
 in a web page is public. Its settings, `QDRANT_URL` and `QDRANT_API_KEY`, live in the Vercel project
 `rag-pipeline-search`. After changing `docs/`, change the `?v=` numbers so browsers fetch the update.
+
+### Space missions
+
+`docs/missions/` answers questions with the Wikipedia pipeline described below.
+
+1. The page sends the question and the last three turns to `server/api/rewrite.js`, which asks Gemini for a clear question.
+2. The browser turns that question into a vector.
+3. `server/api/answer.js` searches the `wiki` collection and lets Gemini answer from the texts it finds.
+
+These two functions also need `GEMINI_API_KEY` in the Vercel project. They refuse requests from other
+websites. Gemini's free limit is 15 requests a minute, which is about 7 questions.
 
 ## Wikipedia RAG, step by step
 
@@ -85,6 +98,10 @@ Press Kit. There is one small file per step. The article titles are in `data/wik
 | 5. Store | `npm run wiki:store` | `.venv/bin/python python/wiki/step5_store.py` | the `wiki` collection in Qdrant |
 | 6. Retrieve | `npm run wiki:retrieve -- "Why was Cassini destroyed?"` | `.venv/bin/python python/wiki/step6_retrieve.py "Why was Cassini destroyed?"` | the 5 best texts with their sources |
 | 7. Generate | `npm run wiki:ask -- "Why was Cassini destroyed?"` | `.venv/bin/python python/wiki/step7_generate.py "Why was Cassini destroyed?"` | an answer with its sources, written by Gemini |
+
+Step 7 first rewrites the question, so a follow-up can be searched. Give it several questions to try a conversation:
+`npm run wiki:ask -- "What is Chandrayaan-3?" "When did it land?"`. `questions-vague.json` has 12 vague questions and
+follow-ups for testing this.
 
 `chunking.ts` / `chunking.py`, `embedding.ts` / `embedding.py`, and `retrieval.ts` / `retrieval.py` hold the code the steps share.
 
